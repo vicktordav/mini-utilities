@@ -48,9 +48,35 @@ void clockModule() {
 }
 
 // ---------- Модуль 2. Шифр Цезаря ----------
-void caesarModule() {
-    cout << "Модуль в разработке" << endl;
+string caesar(string text, int key, bool encrypt) {
+    if (!encrypt) key = 26 - key;
+    for (int i = 0; i < text.length(); i++) {
+        char c = text[i];
+        if (c >= 'A' && c <= 'Z')
+            text[i] = 'A' + (c - 'A' + key) % 26;
+        else if (c >= 'a' && c <= 'z')
+            text[i] = 'a' + (c - 'a' + key) % 26;
+    }
+    return text;
 }
+
+void caesarModule() {
+    int mode = 0, key = 0;
+    cout << "Режим (1 - шифрование, 2 - дешифрование): ";
+    cin >> mode;
+    cout << "Ключ (1-25): ";
+    cin >> key;
+    if ((mode != 1 && mode != 2) || key < 1 || key > 25) {
+        cout << "Ошибка: неверные данные" << endl;
+        return;
+    }
+    string text;
+    cin.ignore(10000, '\n');
+    cout << "Введите текст (латинские буквы): ";
+    getline(cin, text);
+    cout << "Результат: " << caesar(text, key, mode == 1) << endl;
+}
+
 
 // ---------- Модуль 3. Черепашья графика ----------
 void turtleModule() {
