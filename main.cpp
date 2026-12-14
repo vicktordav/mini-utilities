@@ -76,12 +76,65 @@ void caesarModule() {
     getline(cin, text);
     cout << "Результат: " << caesar(text, key, mode == 1) << endl;
 }
-
-
 // ---------- Модуль 3. Черепашья графика ----------
+const int N = 20;
+
 void turtleModule() {
-    cout << "Модуль в разработке" << endl;
+    char field[N][N];
+    for (int i = 0; i < N; i++)
+        for (int j = 0; j < N; j++)
+            field[i][j] = '.';
+    int x = 0, y = 0;     // x - столбец, y - строка
+    int dir = 0;          // 0 - вправо, 1 - вниз, 2 - влево, 3 - вверх
+    bool pen = false;     // перо опущено?
+    int dx[4] = { 1, 0, -1, 0 };
+    int dy[4] = { 0, 1, 0, -1 };
+
+    cout << "Команды: 1 - перо вверх, 2 - перо вниз, 3 - вправо, 4 - влево," << endl;
+    cout << "5 n - вперёд на n, 7 n - назад на n, 6 - показать поле, 9 - выход" << endl;
+    int cmd = 0;
+    while (cmd != 9) {
+        cout << "Команда: ";
+        cin >> cmd;
+        if (cmd == 1) {
+            pen = false;
+        } else if (cmd == 2) {
+            pen = true;
+            field[y][x] = '*';
+        } else if (cmd == 3) {
+            dir = (dir + 1) % 4;
+        } else if (cmd == 4) {
+            dir = (dir + 3) % 4;
+        } else if (cmd == 5 || cmd == 7) {
+            int n;
+            cin >> n;
+            if (n < 0) {
+                cout << "Ошибка: неверное число шагов" << endl;
+                continue;
+            }
+            int step = 1;
+            if (cmd == 7) step = -1;
+            for (int k = 0; k < n; k++) {
+                int nx = x + dx[dir] * step;
+                int ny = y + dy[dir] * step;
+                if (nx < 0 || nx >= N || ny < 0 || ny >= N)
+                    break;                 // край поля
+                x = nx;
+                y = ny;
+                if (pen) field[y][x] = '*';
+            }
+        } else if (cmd == 6) {
+            for (int i = 0; i < N; i++) {
+                for (int j = 0; j < N; j++)
+                    cout << field[i][j] << ' ';
+                cout << endl;
+            }
+        } else if (cmd != 9) {
+            cout << "Ошибка: неизвестная команда" << endl;
+        }
+    }
 }
+
 
 // ---------- Главное меню ----------
 int main() {
